@@ -1,1 +1,119 @@
 Welcome to the crocs wiki!
+
+This wiki describes the features and the benefits from using crocs
+to implement regex.
+
+The crocs framework is an attempt to achieve a way of implementing
+filters rather than using regex syntax.
+
+### The basics
+
+Suppose you have two sets of strings, the first one is:
+
+**Set A**
+
+~~~
+Adc adc adc ado aio ano amo Umo 2ni...
+~~~
+
+The second one.
+
+**Set B**
+
+~~~
+Adc adc adc ado ...
+~~~
+
+You want to filter set A to obtain set B. It means
+you want a set of strings whose length is 3 and the middle letter is 'd'.
+
+The approach with crocs it would be:
+
+~~~python
+from crocs import *
+
+# Define a variable whose scope is all printable chars.
+x = X()
+
+# The pattern of the strings in set B have length 3 and the middle letter
+# is 'd', so, we define the general format of the desired pattern with:
+b = Pattern(x, 'd', x)
+
+# Just test to check how it would like in regex 
+# and get an example of input.
+b.test()
+
+~~~
+
+Which would output:
+
+~~~
+Regex; .d.
+Input: 6dp
+Group dict: {}
+Group 0: 6dp
+Groups: ()
+
+~~~
+
+
+### Sequences
+
+The class X stands for a variable that covers all possible chars, sometimes we need
+to explicity define a subset of these chars, it uses Seq class for such.
+
+Consider we have the following sets:
+
+**Set A**
+
+~~~
+ab
+cd
+1d
+3c
+44
+.
+.
+.
+
+~~~
+
+**Set B**
+
+~~~
+ab
+cd
+
+~~~
+
+We want to get set B from set A, we would do:
+
+~~~python
+from crocs import Seq, Pattern
+
+# Define the scope of the data thats a-z.
+p0 = Seq('a', 'z')
+
+# Fetch the chunk from the sequence p1.
+c0 = Include(p0)
+
+# Fetch the second chunk from all printable chars.
+c1 = X()
+
+# Build the set.
+set_b = Pattern(c0, c1)
+set_b.test()
+
+~~~
+
+Which would output:
+
+~~~
+Regex; [a-z].
+Input: f4
+Group dict: {}
+Group 0: f4
+Groups: ()
+~~~
+
+
