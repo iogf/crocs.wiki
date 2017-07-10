@@ -94,7 +94,7 @@ from crocs import Seq, Pattern
 # Define the scope of the data thats a-z.
 p0 = Seq('a', 'z')
 
-# Fetch the chunk from the sequence p1.
+# Fetch the chunk from the sequence p0.
 c0 = Include(p0)
 
 # Fetch the second chunk from all printable chars.
