@@ -154,5 +154,37 @@ Groups: ()
 
 Notice that one of the possible inputs is 'WC' since we have't fully described set B at all.
 
+### A wider usage of Include/Exclude
+
+The **Include** and **exclude** can accept one or more sequences or even strings.
+
+~~~python
+# Fetch a chunk from either a-c or '_*:/'.
+c0 = Include(Seq('a', 'c'), '_*;/')
+
+# Fetch a chunk that is not in the following rage a-z or '_*;/')
+c1 = Exclude(Seq('a', 'z'), '_*;/')
+
+# Build the set x.
+set_x = Pattern(c0, c1)
+set_x.test()
+
+~~~
+
+Which could output:
+
+~~~
+Regex; [a-c\_\*\;\/][^a-z\_\*\;\/]
+Input: *G
+Group dict: {}
+Group 0: *G
+Groups: ()
+
+~~~
+
+The **Include/Exclude** accept more than one arguments, it should accept just strings and Seq's instances.
+
+
+
 
 
