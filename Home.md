@@ -256,3 +256,102 @@ Group 0: KRpbBJwqOi-033
 Groups: ()
 ~~~
 
+### The ConsumeBack class
+
+The ConsumeNext class is used to retrieve a given substring from a string under a given condition.
+
+Consider the following two sets of strings:
+
+**Set A**
+
+~~~
+abc-132
+Dje-39283
+ooi-1323
+lMl-sj3
+Ouilkjs-93j
+lassll-44
+3kl-948
+.
+.
+.
+~~~
+
+**Set B**
+
+~~~
+abc
+Dje
+ooi
+lassll
+.
+.
+.
+~~~
+
+Suppose you need a regex that would extract from 'abc-132' the string 'abc' and could be used
+to produce the set B. You could use the ConsumeBack class in crocs as follows:
+
+~~~python
+
+from crocs import *
+
+# We define our char types, we know it is formed by
+# by either ascii lower cases or upper cases.
+p0 = Seq('a', 'z')
+p1 = Seq('A', 'Z')
+
+# Fetch a random char from the above seqs.
+c0 = Include(p0, p1)
+
+# Fetch one or more chars from c0.
+data0 = Times(c0, 1)
+
+# Define our pattern that is going to be used as
+# a condition to extract from the strings the desired chunks.
+p2 = Seq('0', '9')
+
+# Get a random char from p2.
+c1 = Include(p2)
+
+# Get one or more chars from c1.
+data1 = Times(c1, 1)
+
+# Define the general format of the second part thats
+# the condition.
+
+data2 = Pattern('-', data1)
+
+# The condition that will warrant the second part after the '-'
+# will be formed by just numbers but will not consume it.
+# The below statement asserts that data0 will be built
+# using the chars from data0 and data2 will be used
+# to warrant the second part after the '-' will contain
+# just numbers.
+cond = ConsumeBack(data0, data2)
+
+pattern = Pattern(cond)
+pattern.test()
+
+
+
+
+~~~
+
+
+Which would output:
+
+~~~
+Regex; [a-zA-Z]{1,}(?=\-[0-9]{1,})
+Input: NWWagOP-68370273
+Group dict: {}
+Group 0: NWWagOP
+Groups: ()
+
+~~~
+
+Notice the Group 0 thats the string that would be obtained if the regex were matched against 'NWWagOP-68370273' :)
+
+
+
+
