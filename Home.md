@@ -185,6 +185,74 @@ Groups: ()
 The **Include/Exclude** accept more than one arguments, it should accept just strings and Seq's instances.
 
 
+# Consuming chars
+
+The **Include/Exclude** class can consume just one char, the class **Times** is used to consume
+a chunk whose length is greater.
+
+In order to demonstrate the usage of **Times**, consider the problem of getting set B from set A.
+
+**Set A**
+
+~~~
+abcd-13
+kjldkf-339
+oiausoiu-594
+AKJHklkjl-82
+xn,m-809
+sjdlk23-998
+9430lksdaouisu-2
+~~~
+
+**Set B**
+
+~~~
+abcd-13
+kjldkf-339
+oiausoiu-594
+AKJHklkjl-82
+~~~
+
+So, we want set B to contain just ascii letters in lower/upper case before the '-'.
+
+In crocs it could be done with:
+
+~~~python
+from crocs import Seq, Times, Include
+
+# Define our sequences with the type of chars we need.
+p0 = Seq('a', 'z')
+p1 = Seq('A', 'Z')
+
+# Fetch one char of the seuences.
+c0 = Include(p0, p1)
+
+# Consume one or more chars from the same sequences
+# that c0 was consuming just a char.
+
+data0 = Times(c0, 1)
+
+# The second part , the one after the '-'.
+p2 = Seq('0', '9')
+c1 = Include(p2)
+
+# Fetch the chunks.
+data1 = Times(c1, 1)
+
+# Finally we finally build the set.
+set_b = Pattern(data0, '-', data1)
+set_b.test()
 
 
+~~~
+
+Which would output:
+
+~~~
+Regex; [a-zA-Z]{1,}\-[0-9]{1,}
+Input: KRpbBJwqOi-033
+Group dict: {}
+Group 0: KRpbBJwqOi-033
+Groups: ()
+~~~
 
