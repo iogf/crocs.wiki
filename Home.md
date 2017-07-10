@@ -57,7 +57,7 @@ Groups: ()
 ~~~
 
 
-### Sequences
+### Sequences/Include/Exclude
 
 The class X stands for a variable that covers all possible chars, sometimes we need
 to explicity define a subset of these chars, it uses Seq class for such.
@@ -83,7 +83,9 @@ cd
 ~~~
 ab
 cd
-
+.
+.
+.
 ~~~
 
 We want to get set B from set A, we would do:
@@ -115,5 +117,42 @@ Group dict: {}
 Group 0: f4
 Groups: ()
 ~~~
+
+The usage of **Exclude** has the meaning of fetching a character which is not in the defined
+sequence.
+
+Considering the problem above that is obtaining set B from set A, it could be solved with:
+
+~~~python
+from crocs import Seq, Pattern
+
+# Define the scope of the data thats a-z.
+p0 = Seq('0', '9')
+
+# Fetch anything that is not in the sequence p0.
+c0 = Exclude(p0)
+
+# Fetch the second chunk from all printable chars.
+c1 = X()
+
+# Build the set.
+set_b = Pattern(c0, c1)
+set_b.test()
+
+~~~
+
+Which could output:
+
+~~~
+Regex; [^0-9].
+Input: WC
+Group dict: {}
+Group 0: WC
+Groups: ()
+
+~~~
+
+Notice that one of the possible inputs is 'WC' since we have't fully described set B at all.
+
 
 
