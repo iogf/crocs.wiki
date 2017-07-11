@@ -480,5 +480,27 @@ Testing it with **re.findall** function:
 ['1332', '90809', '999', '898']
 ~~~
 
+Using the negation with **ConsumeNext** it is as follows:
+
+~~~python
+from crocs import *
+
+cond = ConsumeNext('abc', 'fgh', neg=True)
+cond.test()
+
+~~~
+
+
+Output:
+
+~~~
+Regex; (?<!abc)fgh
+Input: zj'fgh
+Group dict: {}
+Group 0: fgh
+Groups: ()
+
+~~~
+
 
 
