@@ -422,5 +422,61 @@ AttributeError: 'NoneType' object has no attribute 'group'
 >>> 
 ~~~
 
+### The ConsumeNext class
+
+It is used to do a lookbehind assertion, the problem next shows its usage.
+
+Suppose you have the string:
+
+**Strings A**
+
+'abc1332abc90809KKKi82938HUAEHA8098shjkabc999alskjd989KK9283abc898'
+
+Then you want to get the list:
+
+**List B**
+
+~~~
+['1332', '90809', '999', '898']
+
+~~~
+
+it means that you would catch just the strings that have digits following 'abc'.
+
+In crocs you would do:
+
+~~~python
+
+from crocs import *
+
+# Fetch one random char in 0-9.
+c0 = Include(Seq('0', '9'))
+
+# Get more random chars from c0.
+fmt0 = Times(c0)
+
+cond = ConsumeNext('abc', fmt0)
+cond.test()
+
+~~~
+
+Which would output:
+
+~~~
+Regex; (?<=abc)[0-9]{0,}
+Input: abc95
+Group dict: {}
+Group 0: 95
+Groups: ()
+
+~~~
+
+Testing it with **re.findall** function:
+
+~~~python
+>>> findall('(?<=abc)[0-9]{0,}', 'abc1332abc90809KKKi82938HUAEHA8098shjkabc999alskjd989KK9283abc898')
+['1332', '90809', '999', '898']
+~~~
+
 
 
