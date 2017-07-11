@@ -258,7 +258,7 @@ Groups: ()
 
 ### The ConsumeBack class
 
-The ConsumeNext class is used to retrieve a given substring from a string under a given condition.
+The ConsumeBack class is used to retrieve a given substring from a string under a given condition.
 
 Consider the following two sets of strings:
 
