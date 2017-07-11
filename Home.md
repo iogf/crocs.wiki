@@ -352,6 +352,75 @@ Groups: ()
 
 Notice the Group 0 thats the string that would be obtained if the regex were matched against 'NWWagOP-68370273' :)
 
+### The ConsumeBack with negation
+
+In order to explain ConsumeBack with a negation(negative look ahead), consider problem of extracting
+set B from set A as follows:
+
+**Set A**
+
+~~~
+1alphabeta
+2alphaBeta
+3233alphalsjd
+4alphaoiuoisu
+~~~
+
+**Set B**
+
+~~~
+2alphaBeta
+3233alphalsjd
+4alphaoiuoisu
+~~~
+
+So, your problem is: extract the string '2alpha' from 'Beta' only if it is not 'beta'.
+In crocs you would do as follows.
+
+~~~python
+from crocs import *
+
+# The string has digits in the beginning.
+p0 = Seq('0', '9')
+c0 = Include(p0)
+data0 = Times(c0, 1)
+
+# Set up the condition, it will match alpha only if it is not
+# followed by beta.
+cond = ConsumeBack('alpha', 'beta', neg=True)
+
+# Finally set up the pattern.
+pattern = Pattern(data0, cond)
+pattern.test()
+
+~~~
+
+Which would output:
+
+~~~
+
+Regex; [0-9]{1,}alpha(?!beta)
+Input: 9911947alphaP(92
+Group dict: {}
+Group 0: 9911947alpha
+Groups: ()
+
+~~~
+
+Testing the regex:
+
+~~~
+>>> from re import search
+>>> regx = search('[0-9]{1,}alpha(?!beta)', '3233alphaskljd')
+>>> regx.group(0)
+'3233alpha'
+>>> regx = search('[0-9]{1,}alpha(?!beta)', '3233alphabeta')
+>>> regx.group(0)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'NoneType' object has no attribute 'group'
+>>> 
+~~~
 
 
 
