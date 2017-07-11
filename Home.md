@@ -474,7 +474,9 @@ Groups: ()
 Testing it with **re.findall** function:
 
 ~~~python
->>> findall('(?<=abc)[0-9]{0,}', 'abc1332abc90809KKKi82938HUAEHA8098shjkabc999alskjd989KK9283abc898')
+>>> findall('(?<=abc)[0-9]{0,}', 'abc1332abc90809KKKi8293\
+8HUAEHA8098shjkabc999alskjd989KK9283abc898')
+
 ['1332', '90809', '999', '898']
 ~~~
 
