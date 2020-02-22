@@ -1,16 +1,13 @@
-Welcome to the crocs wiki!
+Welcome to the crocs docs!
 
 This wiki describes the features and the benefits of using crocs.
 
 # Introduction
 
-# Regex
-
 ## Wildcard
 
-## Sequence
+## Include/Sequence
 
-## Include
 
 ## Repeat
 
@@ -55,7 +52,7 @@ This wiki describes the features and the benefits of using crocs.
 
 ## Debugging
 
-# Parsers 
+# Parser
 
 ## Yacc Class
 
