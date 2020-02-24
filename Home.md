@@ -177,7 +177,62 @@ Match with:
 
 ## Named Group
 
+Named groups are useful to keep track of specific patterns that were matched. In crocs
+you can reference a named group in other regex pattern. It allows you to better debug
+your regex's.
+
+~~~python
+from crocs.regex import Join, NamedGroup, X
+e = Join('x', NamedGroup('foo', X()))
+e.test()
+e.hits()
+
+~~~
+
+Would output:
+
+~~~
+Regex: x(?P<foo>.)
+Input: xo
+Group dict: {'foo': 'o'}
+Group 0: xo
+Groups: ('o',)
+e.hits()
+
+Match with:
+ xK xS xt x{ x7 x3 xv xE xu xU
+
+~~~
+
 ## Group Reference
+
+Group references are a powerful mean of building some specific patterns. It allows you to
+create a group then reference the data it matched somewhere else.
+
+~~~python
+from crocs.regex import Join, X, Group
+
+n = Group('b', X(), 'c')
+e = Join('a', n, n)
+e.test()
+e.hits()
+~~~
+
+That defines the group e and uses it along the pattern e. When you first mention the group n it compiles
+to its regex's primary form, in the second time you reference to it compiles to its group reference.
+
+~~~
+Regex: a(b.c)\1
+Input: ab{cb{c
+Group dict: {}
+Group 0: ab{cb{c
+Groups: ('b{c',)
+Match with:
+ ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c
+~~~
+
+That basiclly means that what is matched in (b.c) has to be matched at the right 
+side, the '\1' is the group reference.
 
 ## Named Group Reference
 
