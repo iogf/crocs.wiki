@@ -234,22 +234,60 @@ Match with:
 That basiclly means that what is matched in (b.c) has to be matched at the right 
 side, the '\1' is the group reference.
 
-## Named Group Reference
-
 ## Consume Next
 
-### Positive Lookbehind
+~~~python
+from crocs.regex import Join, ConsumeNext, X
 
-### Negative Lookbehind
+e = ConsumeNext(Join('a', X(), 'b'), 'def')
+e.test()
+e.hits()
+
+~~~
+
+The ConsumeNext constructor accepts the keyword neg which can define a positive or negative
+lookahead assertion.
+
+It is also important to notice that the Join class can be nested to build patterns.
+
+That would output:
+
+~~~
+Regex: (?<=a.b)def
+Input: ambdef
+Group dict: {}
+Group 0: def
+Groups: ()
+Match with:
+ aUbdef a@bdef ambdef a=bdef a&bdef ambdef a0bdef aMbdef a1bdef aIbdef
+~~~
 
 ## Consume Back
 
-### Positive Lookahead
+This is a negative lookbehad. It also accepts a neg argument as it is shown below.
 
-### Negative Lookahead
+~~~python
+from crocs.regex import Join, ConsumeBack
 
+e = ConsumeBack('Isaac ', 'Asimov', neg=True)
+e.test()
+e.hits()
+~~~
 
-# Lex
+That would output:
+
+~~~
+Regex: Isaac\ (?!Asimov)
+Input: Isaac e<&c2)
+Group dict: {}
+Group 0: Isaac 
+Groups: ()
+Match with:
+ Isaac )nPSNn Isaac e>}@cC Isaac R(+SHX Isaac 5RK~^X 
+Isaac +2'b0- Isaac QWCa%k Isaac $ZDc9j
+~~~
+
+# Lexer
 
 ## Tokens
 
