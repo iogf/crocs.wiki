@@ -4,7 +4,47 @@ This wiki describes the features and the benefits of using crocs.
 
 # Introduction
 
+Crocs is a parsing tool, it is meant to handle better implementing of regex's and also
+parsing of documents in a syntax similar to Backus-Naur Form. It is extremely versatile
+and allow reusing of both grammar rules and lexical regex rules.
+
+In Crocs regex's become classes and you use these classes to describe your patterns. Once
+a pattern is constructed then it is possible to compile the python class tree to a regex
+string. It also gives you possible hits for the pattern. It means that you can get a strong
+idea with which strings your pattern will match.
+
 ## Joining Patterns
+
+A regex pattern is a sequence of smaller patterns. There is the Join class that is used
+to join patterns and build a single one.
+
+For instance consider a string is a pattern:
+
+~~~python
+from crocs.regex import Join
+e = Join('a', 'b', 'c', 'd')
+e.test()
+e.hits()
+~~~
+
+The Join constructor accepts regex's classes to glue them together so forming a master
+pattern. 
+
+That gives:
+
+~~~
+from crocs.regex import Join
+e = Join('a', 'b', 'c', 'd')
+e.test()
+Regex: abcd
+Input: abcd
+Group dict: {}
+Group 0: abcd
+Groups: ()
+e.hits()
+Match with:
+ abcd abcd abcd abcd abcd abcd abcd abcd abcd abcd
+~~~
 
 ## Wildcard
 
@@ -82,7 +122,58 @@ Match with:
 
 ## Repeat
 
+The Repeat class is used to describe number of times a given pattern
+has to occur in other to be classified as a valid pattern.
+
+The example below clarifies the usage.
+
+~~~python
+from crocs.regex import Join, Repeat
+
+e = Join('a', Repeat('b'), Repeat('cd'))
+e.test()
+e.hits()
+~~~
+
+Would output:
+
+~~~
+Regex: ab{0,}(cd){0,}
+Input: abbbbbbcdcdcdcdcdcd
+Group dict: {}
+Group 0: abbbbbbcdcdcdcdcdcd
+Groups: ('cd',)
+Match with:
+ abbbbbbcdcdcdcd abbbbbbbbbbcdcdcdcdcdcdcd abbbbbcdcdcdcdcdcdcdcdcd 
+acdcdcdcdcdcdcdcd abbbbbbbbcd abbbcdcdcdcd abbbbbbbbbbcdcdcdcdcdcdcdcdcdcd 
+abbbbbcdcdcdcdcdcdcd abbbbbbbbbcdcdcdcdcdcdcd abbbbbbbcdcdcdcdcdcd
+~~~
+
 ## Group
+
+The Group class is used to group patterns together and making it possible
+to reuse other Regex operators to build new patterns. It also allows a mechanism
+to record the group patterns for retrieving the data that the group pattern matched.
+
+~~~python
+from crocs.regex import Join, Group, X
+
+e = Join('a', Group('b', X()))
+e.test()
+e.hits()
+~~~
+
+That would output:
+
+~~~
+Regex: a(b.)
+Input: ab&
+Group dict: {}
+Group 0: ab&
+Groups: ('b&',)
+Match with:
+ ab& ab& ab& ab& ab& ab& ab& ab& ab& ab&
+~~~
 
 ## Named Group
 
