@@ -4,12 +4,8 @@ This wiki describes the features and the benefits of using crocs.
 
 # Introduction
 
-Crocs is a parsing tool, it is meant to handle better implementing of regex's and also
-parsing of documents in a syntax similar to Backus-Naur Form. It is extremely versatile
-and allow reusing of both grammar rules and lexical regex rules.
-
 In Crocs regex's become classes and you use these classes to describe your patterns. Once
-a pattern is constructed then it is possible to compile the python class tree to a regex
+a pattern is constructed then it is possible to compile the python classes structure to a regex
 string. It also gives you possible hits for the pattern. It means that you can get a strong
 idea with which strings your pattern will match.
 
@@ -286,57 +282,3 @@ Match with:
  Isaac )nPSNn Isaac e>}@cC Isaac R(+SHX Isaac 5RK~^X 
 Isaac +2'b0- Isaac QWCa%k Isaac $ZDc9j
 ~~~
-
-# Lexer
-
-## Tokens
-
-## Token Extractors
-
-## Basic Example
-
-## Discarded Tokens
-
-## Eof Handling
-
-## Lexical Errors 
-
-## Positional Tracking
-
-## Lexical Conditions
-
-## Debugging
-
-# Parser
-
-## Yacc Class
-
-## Basic Example
-
-## Structs x Rules
-
-## Rules x Structs
-
-## Structs x Structs
-
-Nested structs
-
-## Rules x Rules
-
-Nested rules
-
-## Rule Handles
-
-## Character Literals
-
-## Ambiguous Grammars
-
-## Positional Tracking
-
-## Empty Structs
-
-## Top-down Parsing
-
-## Bottom-up Parseing
-
-## Debugging
