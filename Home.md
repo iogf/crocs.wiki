@@ -134,7 +134,7 @@ e.hits()
 Would output:
 
 ~~~
-Compiled Regex: ab{0,}(cd){0,}
+Regex: ab{0,}(cd){0,}
 Input: acdcd
 Group dict: {}
 Group 0: acdcd
@@ -163,7 +163,7 @@ e.hits()
 That would output:
 
 ~~~
-Compiled Regex: a(b.)
+Regex: a(b.)
 Input: ab@
 Group dict: {}
 Group 0: ab@
@@ -220,7 +220,7 @@ That defines the group e and uses it along the pattern e. When you first mention
 to its regex's primary form, in the second time you reference to it compiles to its group reference.
 
 ~~~
-Compiled Regex: a(b.c)\1
+Regex: a(b.c)\1
 Input: ab{cb{c
 Group dict: {}
 Group 0: ab{cb{c
