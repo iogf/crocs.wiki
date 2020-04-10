@@ -134,15 +134,16 @@ e.hits()
 Would output:
 
 ~~~
-Regex: ab{0,}(cd){0,}
-Input: abbbbbbcdcdcdcdcdcd
+Compiled Regex: ab{0,}(cd){0,}
+Input: acdcd
 Group dict: {}
-Group 0: abbbbbbcdcdcdcdcdcd
+Group 0: acdcd
 Groups: ('cd',)
+>>> e.hits()
 Match with:
- abbbbbbcdcdcdcd abbbbbbbbbbcdcdcdcdcdcdcd abbbbbcdcdcdcdcdcdcdcdcd 
-acdcdcdcdcdcdcdcd abbbbbbbbcd abbbcdcdcdcd abbbbbbbbbbcdcdcdcdcdcdcdcdcdcd 
-abbbbbcdcdcdcdcdcdcd abbbbbbbbbcdcdcdcdcdcdcd abbbbbbbcdcdcdcdcdcd
+ abbcd abcdcdcd abbbbcdcdcdcdcdcdcdcdcd abcdcdcdcdcdcdcdcdcd 
+abbbbbbbcdcdcdcdcdcdcdcdcdcd abbbbbbbbbcdcdcdcdcdcd abcdcdcdcdcd 
+abbbbb abbbbbbcdcdcdcdcdcdcdcdcd abbbbbbcdcdcdcdcd
 ~~~
 
 ## Group
@@ -162,13 +163,14 @@ e.hits()
 That would output:
 
 ~~~
-Regex: a(b.)
-Input: ab&
+Compiled Regex: a(b.)
+Input: ab@
 Group dict: {}
-Group 0: ab&
-Groups: ('b&',)
+Group 0: ab@
+Groups: ('b@',)
+>>> e.hits()
 Match with:
- ab& ab& ab& ab& ab& ab& ab& ab& ab& ab&
+ abf abi ab: abm aba abe ab4 abl abs ab;
 ~~~
 
 ## Named Group
@@ -218,13 +220,14 @@ That defines the group e and uses it along the pattern e. When you first mention
 to its regex's primary form, in the second time you reference to it compiles to its group reference.
 
 ~~~
-Regex: a(b.c)\1
+Compiled Regex: a(b.c)\1
 Input: ab{cb{c
 Group dict: {}
 Group 0: ab{cb{c
 Groups: ('b{c',)
+>>> e.hits()
 Match with:
- ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c ab{cb{c
+ abycbyc abEcbEc ab-cb-c abTcbTc ab(cb(c abkcbkc abUcbUc ab2cb2c ab[cb[c ab|cb|c
 ~~~
 
 That basiclly means that what is matched in (b.c) has to be matched at the right 
