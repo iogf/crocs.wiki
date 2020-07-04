@@ -11,26 +11,26 @@ idea with which strings your pattern will match.
 
 ## Joining Patterns
 
-A regex pattern is a sequence of smaller patterns. There is the Join class that is used
+A regex pattern is a sequence of smaller patterns. There is the Pattern class that is used
 to join patterns and build a single one.
 
 For instance consider a string is a pattern:
 
 ~~~python
-from crocs.regex import Join
-e = Join('a', 'b', 'c', 'd')
+from crocs.regex import Pattern
+e = Pattern('a', 'b', 'c', 'd')
 e.test()
 e.hits()
 ~~~
 
-The Join constructor accepts regex's classes to glue them together so forming a master
+The Pattern constructor accepts regex's classes to glue them together so forming a master
 pattern. 
 
 That gives:
 
 ~~~
-from crocs.regex import Join
-e = Join('a', 'b', 'c', 'd')
+from crocs.regex import Pattern
+e = Pattern('a', 'b', 'c', 'd')
 e.test()
 Regex: abcd
 Input: abcd
@@ -48,9 +48,9 @@ The regex's wildcard character in crocs it becomes a class. It can be used to pr
 with other existing classes.
 
 ~~~python
-from crocs.regex import Join, X
+from crocs.regex import Pattern, X
 
-e = Join('a', X(), 'b')
+e = Pattern('a', X(), 'b')
 e.test()
 e.hits()
 ~~~
@@ -73,9 +73,9 @@ Regex's sequences are mapped to the Seq class. Such a class receives two argumen
 which are used to delim the start and end of the desired sequence.
 
 ~~~python
-from crocs.regex import Join, Include, Seq
+from crocs.regex import Pattern, Include, Seq
 
-e = Join('x', Include(Seq('0', '9')))
+e = Pattern('x', Include(Seq('0', '9')))
 e.test()
 e.hits()
 
@@ -124,9 +124,9 @@ has to occur in other to be classified as a valid pattern.
 The example below clarifies the usage.
 
 ~~~python
-from crocs.regex import Join, Repeat
+from crocs.regex import Pattern, Repeat
 
-e = Join('a', Repeat('b'), Repeat('cd'))
+e = Pattern('a', Repeat('b'), Repeat('cd'))
 e.test()
 e.hits()
 ~~~
@@ -153,9 +153,9 @@ to reuse other Regex operators to build new patterns. It also allows a mechanism
 to record the group patterns for retrieving the data that the group pattern matched.
 
 ~~~python
-from crocs.regex import Join, Group, X
+from crocs.regex import Pattern, Group, X
 
-e = Join('a', Group('b', X()))
+e = Pattern('a', Group('b', X()))
 e.test()
 e.hits()
 ~~~
@@ -180,8 +180,8 @@ you can reference a named group in other regex pattern. It allows you to better 
 your regex's.
 
 ~~~python
-from crocs.regex import Join, NamedGroup, X
-e = Join('x', NamedGroup('foo', X()))
+from crocs.regex import Pattern, NamedGroup, X
+e = Pattern('x', NamedGroup('foo', X()))
 e.test()
 e.hits()
 
@@ -208,10 +208,10 @@ Group references are a powerful mean of building some specific patterns. It allo
 create a group then reference the data it matched somewhere else.
 
 ~~~python
-from crocs.regex import Join, X, Group
+from crocs.regex import Pattern, X, Group
 
 n = Group('b', X(), 'c')
-e = Join('a', n, n)
+e = Pattern('a', n, n)
 e.test()
 e.hits()
 ~~~
@@ -236,9 +236,9 @@ side, the '\1' is the group reference.
 ## Consume Next
 
 ~~~python
-from crocs.regex import Join, ConsumeNext, X
+from crocs.regex import Pattern, ConsumeNext, X
 
-e = ConsumeNext(Join('a', X(), 'b'), 'def')
+e = ConsumeNext(Pattern('a', X(), 'b'), 'def')
 e.test()
 e.hits()
 
@@ -247,7 +247,7 @@ e.hits()
 The ConsumeNext constructor accepts the keyword neg which can define a positive or negative
 lookahead assertion.
 
-It is also important to notice that the Join class can be nested to build patterns.
+It is also important to notice that the Pattern class can be nested to build patterns.
 
 That would output:
 
@@ -266,7 +266,7 @@ Match with:
 This is a negative lookbehad. It also accepts a neg argument as it is shown below.
 
 ~~~python
-from crocs.regex import Join, ConsumeBack
+from crocs.regex import Pattern, ConsumeBack
 
 e = ConsumeBack('Isaac ', 'Asimov', neg=True)
 e.test()
