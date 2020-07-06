@@ -4,15 +4,59 @@ This wiki describes the features and the benefits of using crocs.
 
 # Introduction
 
-In Crocs regex's become classes and you use these classes to describe your patterns. Once
-a pattern is constructed then it is possible to compile the python classes structure to a regex
-string. It also gives you possible hits for the pattern. It means that you can get a strong
-idea with which strings your pattern will match.
+In Crocs regex's become classes and you use these classes to describe your patterns, a regex pattern that
+is written using Python is named a yregex. 
+
+Once a pattern is constructed then it is possible to compile  the python classes structure to a regex string. 
+It also gives you possible hits for the pattern.  It means that you can get a strong idea with which strings 
+your pattern will match.
+
+## Regex to Yregex
+
+There is the xmake function that is used to convert from regex to yregex. The xmake
+function parses a given raw regex string and builds a yregex structure that can be
+serialized to Python code.
+
+~~~python
+from crocs.xparser import xmake
+yregex = xmake(r'(a.b)')
+yregex.test()
+
+~~~
+
+That gives you:
+
+~~~
+Input: 'adb'
+Regex: (a.b)
+Group dict: {}
+Group 0: adb
+Groups: ('adb',)
+
+~~~
+
+What if you wanted to check the python code that would produce the yregex?
+
+You would just need to call the method mkcode.
+
+~~~python
+print(yregex.mkcode())
+
+~~~
+
+That would output:
+
+~~~
+from crocs.regex import Group, X
+from crocs.core import RegexStr
+x0 = X()
+group0 = Group('a', x0, 'b')
+~~~
 
 ## Joining Patterns
 
-A regex pattern is a sequence of smaller patterns. There is the Pattern class that is used
-to join patterns and build a single one.
+A yregex pattern is a structure of class instances that are grouped accordingly. T
+here is the Pattern class that is used to join patterns and build a single one.
 
 For instance consider a string is a pattern:
 
@@ -116,6 +160,31 @@ Match with:
  v o g q v p t x l f
 ~~~
 
+## Exclude/Sequence
+
+There is also the Exclude class that is used to represent the regex [^...]
+
+~~~python
+from crocs.regex import Pattern, Include, Exclude, Seq
+
+e = Pattern(Exclude('abc'), Include(Seq('0', '9')))
+e.test()
+e.hits()
+~~~
+
+That would give you:
+
+~~~
+Input: '45'
+Regex: [^abc][0-9]
+Group dict: {}
+Group 0: 45
+Groups: ()
+Match with:
+ e0 n0 "3 ?0 o0 -0 <1
+
+~~~
+
 ## Repeat
 
 The Repeat class is used to describe number of times a given pattern
@@ -124,27 +193,52 @@ has to occur in other to be classified as a valid pattern.
 The example below clarifies the usage.
 
 ~~~python
-from crocs.regex import Pattern, Repeat
-
-e = Pattern('a', Repeat('b'), Repeat('cd'))
+e = Pattern('a', Repeat('b'), Repeat('c'))
 e.test()
 e.hits()
+
 ~~~
 
 Would output:
 
 ~~~
-Regex: ab{0,}(cd){0,}
-Input: acdcd
+Input: 'abccccccc'
+Regex: ab{0,}c{0,}
 Group dict: {}
-Group 0: acdcd
-Groups: ('cd',)
+Group 0: abccccccc
+Groups: ()
 >>> e.hits()
 Match with:
- abbcd abcdcdcd abbbbcdcdcdcdcdcdcdcdcd abcdcdcdcdcdcdcdcdcd 
-abbbbbbbcdcdcdcdcdcdcdcdcdcd abbbbbbbbbcdcdcdcdcdcd abcdcdcdcdcd 
-abbbbb abbbbbbcdcdcdcdcdcdcdcdcd abbbbbbcdcdcdcdcd
+ abbbcccccc abbbbcccc abbbbcc abbbbbcccc abbbbbbbcccc ab accc
 ~~~
+
+This example shows how to repeat a string lengthier than 1.
+
+~~~python
+from crocs.regex import Pattern, Repeat, Group
+
+group = Group('foo')
+e = Pattern('x', Repeat(group))
+e.test()
+e.hits()
+
+~~~
+
+Output:
+
+~~~
+Input: 'xfoofoofoofoofoo'
+Regex: x(foo){0,}
+Group dict: {}
+Group 0: xfoofoofoofoofoo
+Groups: ('foo',)
+>>> e.hits()
+Match with:
+ xfoofoofoo xfoofoofoofoofoofoo xfoofoofoo xfoofoofoofoo xfoo xfoofoofoo xfoo
+~~~
+
+The Repeat class accepts a single yregex struct and it can't be instance of Pattern, Any.
+It can be instance of str but the length has to be equal 1. The reason is avoiding ambiguity.
 
 ## Group
 
@@ -172,6 +266,38 @@ Groups: ('b@',)
 Match with:
  abf abi ab: abm aba abe ab4 abl abs ab;
 ~~~
+
+This example shows group reference.
+
+~~~python
+from crocs.regex import Pattern, Repeat, Group, X
+
+group = Group('x', X())
+repeat = Repeat(group, 1, 4)
+e = Pattern('x', repeat, group)
+e.test()
+e.hits()
+
+~~~
+
+Would output:
+
+~~~
+Input: 'xxzxzxzxzxz'
+Regex: x(x.){1,4}\1
+Group dict: {}
+Group 0: xxzxzxzxzxz
+Groups: ('xz',)
+
+~~~
+
+Notice that the numeric reference to the group is automatic in the context. 
+You just need to use the group variable along your next statements or arguments
+to make it work accordingly.
+
+The first variable reference of a group corresponds to the group construction itself,
+the second variable reference will be serialized to the regex format \num  where num
+is the group index in the context of the regex.
 
 ## Named Group
 
@@ -202,36 +328,27 @@ Match with:
 
 ~~~
 
-## Group Reference
-
-Group references are a powerful mean of building some specific patterns. It allows you to
-create a group then reference the data it matched somewhere else.
+References for named groups work alike for numeric groups.
 
 ~~~python
-from crocs.regex import Pattern, X, Group
+e0 = NamedGroup('beta', 'X', X(), 'B')
+e1 = Pattern('um', e0, 'dois', e0, 'tres', e0)
 
-n = Group('b', X(), 'c')
-e = Pattern('a', n, n)
-e.test()
-e.hits()
-~~~
-
-That defines the group e and uses it along the pattern e. When you first mention the group n it compiles
-to its regex's primary form, in the second time you reference to it compiles to its group reference.
+e1.test()
+e1.hits()
 
 ~~~
-Regex: a(b.c)\1
-Input: ab{cb{c
-Group dict: {}
-Group 0: ab{cb{c
-Groups: ('b{c',)
->>> e.hits()
+Input: 'umXdBdoisXdBtresXdB'
+Regex: um(?P<beta>X.B)dois(?P=beta)tres(?P=beta)
+Group dict: {'beta': 'XdB'}
+Group 0: umXdBdoisXdBtresXdB
+Groups: ('XdB',)
+>>> e1.hits()
 Match with:
- abycbyc abEcbEc ab-cb-c abTcbTc ab(cb(c abkcbkc abUcbUc ab2cb2c ab[cb[c ab|cb|c
-~~~
+ umX8BdoisX8BtresX8B umXCBdoisXCBtresXCB umX>BdoisX>BtresX>B 
+umX1BdoisX1BtresX1B umX~BdoisX~BtresX~B umX=BdoisX=BtresX=B umXMBdoisXMBtresXMB
 
-That basiclly means that what is matched in (b.c) has to be matched at the right 
-side, the '\1' is the group reference.
+~~~
 
 ## Consume Next
 
