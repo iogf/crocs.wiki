@@ -402,3 +402,74 @@ Match with:
  Isaac )nPSNn Isaac e>}@cC Isaac R(+SHX Isaac 5RK~^X 
 Isaac +2'b0- Isaac QWCa%k Isaac $ZDc9j
 ~~~
+
+## OneOrMore
+
+The OneOrMore class corresponds to the regex op +.
+
+~~~python
+from crocs.regex import Pattern, X, OneOrMore
+repeat = OneOrMore('a')
+repeat.test()
+
+~~~
+
+Would output:
+
+~~~
+Input: 'aaaaaa'
+Regex: a+
+Group dict: {}
+Group 0: aaaaaa
+Groups: ()
+~~~
+
+The OneOrMore works alike Repeat it doesn't accept strings lengthier than 1 nor
+instances of Any or Pattern. The reason is to avoid ambiguuity as explained before.
+
+## ZeroOrMore
+
+The ZeroOrMore corresponds to the regex op *.
+
+~~~python
+from crocs.regex import Pattern, X, ZeroOrMore
+repeat = ZeroOrMore('a')
+repeat.test()
+
+~~~
+
+That would output:
+
+~~~
+Input: 'aaa'
+Regex: a*
+Group dict: {}
+Group 0: aaa
+Groups: ()
+
+~~~
+
+## OneOrZero
+
+The OneOrZero corresponds to the regex op ?
+
+~~~python
+from crocs.regex import Pattern, X, OneOrZero
+repeat = OneOrZero('a')
+repeat.test()
+
+~~~
+
+That would output:
+
+~~~
+Input: 'a'
+Regex: a?
+Group dict: {}
+Group 0: a
+Groups: ()
+
+~~~
+
+**Note:** The classes Repeat, OnrOrZero, OneOrMore, ZeroOrMore all accept a greedy boolean
+argument to mean if the operator would behave in a greedy manner.
