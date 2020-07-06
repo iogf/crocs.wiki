@@ -299,7 +299,7 @@ The first variable reference of a group corresponds to the group construction it
 the second variable reference will be serialized to the regex format \num  where num
 is the group index in the context of the regex.
 
-## Named Group
+## NamedGroup
 
 Named groups are useful to keep track of specific patterns that were matched. In crocs
 you can reference a named group in other regex pattern. It allows you to better debug
@@ -350,7 +350,7 @@ umX1BdoisX1BtresX1B umX~BdoisX~BtresX~B umX=BdoisX=BtresX=B umXMBdoisXMBtresXMB
 
 ~~~
 
-## Consume Next
+## ConsumeNext
 
 ~~~python
 from crocs.regex import Pattern, ConsumeNext, X
@@ -378,7 +378,7 @@ Match with:
  aUbdef a@bdef ambdef a=bdef a&bdef ambdef a0bdef aMbdef a1bdef aIbdef
 ~~~
 
-## Consume Back
+## ConsumeBack
 
 This is a negative lookbehad. It also accepts a neg argument as it is shown below.
 
